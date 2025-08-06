@@ -19,9 +19,9 @@
         <input id="reason" name="reason" type="text">
         
         <label for="doctor">doctor:</label>
-        <select>
+        <select id="doctor" name="doctor">
             <% allDoctors.forEach(element =>{ %>
-                <option id="doctor" name="doctor"><%= element.name %></option>
+                <option value="<%=element._id %>"><%= element.name %></option>
             <% }) %>
         </select>        
         <button type="submit">Submit</button>

@@ -9,7 +9,7 @@
     <%- include('../partials/navbar') %>
     <p>Patient Name: <%=foundAppointment.patientName %></h1>
     <p>Date: <%=foundAppointment.date %></p>
-    <p>Doctor: <%=foundAppointment.doctor %></p>
+    <p>Doctor: <%=foundAppointment.doctor.name %></p>
     <p>Reason: <%=foundAppointment.reason %></p>
 
     <a href="/appointments/<%=foundAppointment._id%>/edit"><button>Edit</button></a>

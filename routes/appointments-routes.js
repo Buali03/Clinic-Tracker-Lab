@@ -27,8 +27,9 @@ router.post("/new", async (req,res)=>{
 
 router.get("/:id/details", async (req,res)=>{
     try{
-        const foundAppointment = await Appointments.findById(req.params.id)
-        res.render("appointments/appointments-details.ejs", {foundAppointment})
+        const foundAppointment = await Appointments.findById(req.params.id).populate('doctor')
+        res.render("appointments/appointments-details.ejs", {foundAppointment: foundAppointment})
+        console.log(foundAppointment)
     } catch (error){
         console.log(error)
     }
@@ -78,4 +79,5 @@ router.delete("/:id", async (req,res)=>{
         console.log(error)
     }
 })
+
 module.exports = router
