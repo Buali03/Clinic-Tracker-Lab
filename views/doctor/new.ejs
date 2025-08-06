@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <h1>Create Doctor</h1>
+    <form action="/doctor/new" method="post">
+        <label for="name">Name:</label>
+        <input id="name" name="name" type="text">
+
+        <label for="specialty">Specialty:</label>
+        <input id="specialty" name="specialty" type="text">
+        
+        <label for="yearsOfExperience">Years Of Experience:</label>
+        <input id="yearsOfExperience" name="yearsOfExperience" type="number">
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <h1>Create An Appointment</h1>
+    <form action="/appointments/new" method="post">
+        <label for="patientName">Patient name:</label>
+        <input id="patientName" name="patientName" type="text">
+
+        <label for="date">date:</label>
+        <input id="date" name="date" type="date">
+        
+        <label for="reason">reason:</label>
+        <input id="reason" name="reason" type="text">
+        
+        <label for="doctor">doctor:</label>
+        <select>
+            <% allDoctors.forEach(element =>{ %>
+                <option id="doctor" name="doctor"><%= element.name %></option>
+            <% }) %>
+        </select>        
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

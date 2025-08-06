@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <h1>All doctors</h1>
+    <% allDoctors.forEach(element => { %>
+        <p><%= element.name %></p>
+        <a href="/doctor/<%=element._id%>">See more details</a>
+    <% }); %>
+</body>
+</html>

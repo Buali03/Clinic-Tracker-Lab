@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit Appointment</h1>
+
+    <form action="/appointments/<%= foundAppointment._id %>?_method=put" method="post">
+        <label for="patientName">Patient Name: </label>
+        <input value="<%=foundAppointment.patientName%>" type="text" name="patientName" id="patientName">
+
+        <label for="reason">Reason: </label>
+        <input value="<%=foundAppointment.reason%>" type="text" name="reason" id="reason">
+
+        <label for="date">Date: </label>
+        <input value="<%=foundAppointment.date%>" type="date" name="date" id="date">
+        <label for="doctor">doctor:</label>
+        <select>
+            <% allDoctors.forEach(element =>{ %>
+                <option id="doctor" name="doctor"><%= element.name %></option>
+            <% }) %>
+        </select>       
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>
